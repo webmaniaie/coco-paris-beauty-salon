@@ -1,0 +1,466 @@
+---
+import '../styles/site.css';
+
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path}`;
+
+// Canonical/published location of the site (GitHub Pages project site).
+const siteOrigin = 'https://webmaniaie.github.io';
+const siteUrl = `${siteOrigin}${import.meta.env.BASE_URL.replace(/\/?$/, '/')}`;
+const absUrl = (path: string) => `${siteOrigin}${asset(path)}`;
+
+// Three sets are enough to keep both directions continuously covered, while
+// avoiding unnecessary duplicate image decoding during the first page load.
+const galleryRepeats = 3;
+const galleryRows = [
+  {
+    direction: 1,
+    images: [
+      { src: asset('images/nails-gallery/1.jpg'), alt: 'Coco Paris Beauty Salon — recent look 1', caption: 'Look 01' },
+      { src: asset('images/nails-gallery/2.jpg'), alt: 'Coco Paris Beauty Salon — recent look 2', caption: 'Look 02' },
+      { src: asset('images/nails-gallery/3.jpg'), alt: 'Coco Paris Beauty Salon — recent look 3', caption: 'Look 03' },
+      { src: asset('images/nails-gallery/4.jpg'), alt: 'Coco Paris Beauty Salon — recent look 4', caption: 'Look 04' }
+    ]
+  },
+  {
+    direction: -1,
+    images: [
+      { src: asset('images/nails-gallery/5.jpg'), alt: 'Coco Paris Beauty Salon — recent look 5', caption: 'Look 05' },
+      { src: asset('images/nails-gallery/6.jpg'), alt: 'Coco Paris Beauty Salon — recent look 6', caption: 'Look 06' },
+      { src: asset('images/nails-gallery/7.jpg'), alt: 'Coco Paris Beauty Salon — recent look 7', caption: 'Look 07' },
+      { src: asset('images/nails-gallery/8.jpg'), alt: 'Coco Paris Beauty Salon — recent look 8', caption: 'Look 08' }
+    ]
+  }
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coco Paris Beauty Salon — Facials, Skincare &amp; Beauty in Carlow</title>
+  <meta name="description" content="Coco Paris Beauty Salon — facials, chemical peels, dermaplaning, threading &amp; makeup in Carlow. Call to book today." />
+  <meta name="keywords" content="beauty salon Carlow, Coco Paris Beauty Salon, facials Carlow, chemical peel Carlow, dermaplaning Carlow, threading Carlow, makeup Carlow, skincare Carlow" />
+  <meta name="theme-color" content="#f8f4f6" />
+  <!-- Local SEO -->
+  <meta name="geo.region" content="IE-CW" />
+  <meta name="geo.placename" content="Carlow, Ireland" />
+  <link rel="canonical" href={siteUrl} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Coco Paris Beauty Salon",
+    "description": "A Parisian-inspired beauty salon in Carlow — facials, chemical peels, dermaplaning, threading and makeup.",
+    "image": absUrl('images/hero-bg.jpg'),
+    "url": siteUrl,
+    "telephone": "+353894376605",
+    "priceRange": "€€",
+    "currenciesAccepted": "EUR",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "31 Staplestown Road",
+      "addressLocality": "Carlow",
+      "addressRegion": "County Carlow",
+      "postalCode": "R93 P382",
+      "addressCountry": "IE"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Carlow" },
+      { "@type": "AdministrativeArea", "name": "County Carlow" }
+    ],
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=33%2C%2031%20Staplestown%20Rd%2C%20Carlow%2C%20R93%20P382%2C%20Ireland",
+    "sameAs": [
+      "https://www.fresha.com/lvp/coco-paris-beauty-salon-staplestown-road-carlow-NoBMV7"
+    ],
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday"], "opens": "10:00", "closes": "15:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "10:00", "closes": "14:00" }
+    ]
+  })} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body style={`--hero-image: url('${asset('images/hero-bg.jpg')}')`}>
+
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ══ NAV / SITE HEADER ════════════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a class="brand" href="#hero" aria-label="Coco Paris Beauty Salon — home">
+      <span class="wordmark">Coco Paris Beauty Salon<small>Facials · Skincare · Beauty</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Visit</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-socials">
+        <a href="tel:+353894376605" aria-label="Call to book" title="Call 089 437 6605"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></a>
+      </div>
+      <a href="#book" class="btn btn-primary" data-book style="padding:11px 22px;">Book Now</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-haspopup="true" aria-controls="mobilePanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation" aria-hidden="true" inert>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#location">Visit</a>
+    <a href="#book" class="btn btn-gold" data-book>Book Your Appointment</a>
+  </nav>
+  </header>
+
+  <!-- ══ HERO ═════════════════════════════════════════════════════════ -->
+  <div id="hero-backdrop"></div>
+  <canvas id="ink-canvas"></canvas>
+  <canvas id="three-canvas"></canvas>
+  <canvas id="particles-canvas"></canvas>
+
+  <header class="hero" id="hero">
+    <div class="hero-inner" id="heroInner">
+      <div class="eyebrow">Carlow — Parisian Beauty &amp; Skincare</div>
+      <h1>Bonjour beautiful,<br /><span class="it">let's get pampered.</span></h1>
+      <div class="subhead">— Facials · Chemical Peels · Dermaplaning · Threading · Makeup —</div>
+      <div class="hero-ctas">
+        <a href="#book" class="btn btn-primary" data-book>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          Book Your Appointment
+        </a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-status"><span class="dot"></span> Mon–Sat · Sun closed · call to book</div>
+    </div>
+
+    <!-- Pop-up that zooms in from the gel bottle once the 3D choreography ends -->
+    <div class="hero-pop" id="heroPop" aria-hidden="true">
+      Bonjour beautiful,<br /><span class="it">let's get pampered.</span>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ═════════════════════════════════════════════════════════ -->
+  <main id="main">
+
+    <!-- ── ABOUT ─────────────────────────────────────────────────────── -->
+    <section id="about" class="section section-pad">
+      <div class="container service-content">
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <span class="kicker">Our Story</span>
+            <h2>Parisian care, <span class="accent">personalised</span> to you.</h2>
+            <p>Coco Paris Beauty Salon brings a touch of Parisian elegance to Staplestown Road, Carlow. A calm, welcoming space for facials, skincare and beauty — call in or book by phone.</p>
+            <p>From deep-cleansing facials, chemical peels and dermaplaning to eyebrow threading and professional makeup, every treatment is tailored to you with care and attention to detail.</p>
+            <div class="about-stats">
+              <div class="stat"><div class="n">10<span style="font-size:1.4rem">+</span></div><div class="l">Years of craft</div></div>
+              <div class="stat"><div class="n">4.9</div><div class="l">Average rating</div></div>
+              <div class="stat"><div class="n">100%</div><div class="l">Sterilised tools</div></div>
+            </div>
+          </div>
+          <div class="about-media reveal">
+            <div class="frame">
+              <img src={asset('images/about-nails.webp')} alt="A relaxing facial treatment at Coco Paris Beauty Salon" loading="lazy" />
+            </div>
+            <div class="badge">Indulge, don't rush.<span>Our promise</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ──────────────────────────────────────────────────── -->
+    <section id="services" class="section alt section-pad has-videos">
+      <div class="svc-videos" aria-hidden="true">
+        <video class="svc-video" autoplay muted loop playsinline preload="metadata">
+          <source src={asset('videos/video_1.mp4')} type="video/mp4" />
+        </video>
+        <video class="svc-video" autoplay muted loop playsinline preload="metadata">
+          <source src={asset('videos/video_2.mp4')} type="video/mp4" />
+        </video>
+        <video class="svc-video" autoplay muted loop playsinline preload="metadata">
+          <source src={asset('videos/video_3.mp4')} type="video/mp4" />
+        </video>
+      </div>
+      <div class="container">
+        <div class="section-head service-reveal-head">
+          <span class="kicker centered">The Menu</span>
+          <h2 class="service-title">A full-service <span class="accent">beauty salon</span></h2>
+          <p class="service-intro">Indicative prices — every treatment is tailored to you; call for the latest pricing.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="svc-grid">
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 21c0-4 2-7 6-7s6 3 6 7"/><path d="M9 14V7a3 3 0 0 1 6 0v7"/></svg></div>
+            <h3>Signature Facial</h3>
+            <p>Deep-cleansing, tailored facial for radiant, healthy skin.</p>
+            <div class="price">from €50</div>
+          </div>
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 11c0-3 2-6 5-6 2 0 3 1 3 3 0 3-2 4-2 6 0 2 2 3 4 3"/><path d="M5 11c-1 2-1 5 1 7s6 2 9 1"/></svg></div>
+            <h3>Chemical Peel</h3>
+            <p>Professional peel to brighten, resurface and refresh.</p>
+            <div class="price">from €65</div>
+          </div>
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></div>
+            <h3>Dermaplaning</h3>
+            <p>Gentle exfoliation for soft, smooth, glowing skin.</p>
+            <div class="price">from €45</div>
+          </div>
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="6" height="12" rx="2"/><path d="M10 9V6h4v3M11 3h2v3h-2z"/></svg></div>
+            <h3>Eyebrow Threading</h3>
+            <p>Precise threading for perfectly shaped, natural brows.</p>
+            <div class="price">from €12</div>
+          </div>
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Facial Threading</h3>
+            <p>Gentle upper-lip and chin threading for a smooth finish.</p>
+            <div class="price">from €10</div>
+          </div>
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2C7 8 5 11 5 14a7 7 0 0 0 14 0c0-3-2-6-7-12z"/></svg></div>
+            <h3>Brow Shape &amp; Tint</h3>
+            <p>Brow shaping and tint to define and frame your eyes.</p>
+            <div class="price">from €18</div>
+          </div>
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l1.6 4.2L18 7l-3 3 1 4.5L12 12l-4 2.5L9 10 6 7l4.4-.8z"/></svg></div>
+            <h3>Makeup Application</h3>
+            <p>Professional makeup for events, occasions and photoshoots.</p>
+            <div class="price">from €45</div>
+          </div>
+          <div class="svc-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 8h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2"/><path d="M8 2.5c0 .8.5 1.2.5 2 0 .8-.5 1.2-.5 2M12 2.5c0 .8.5 1.2.5 2 0 .8-.5 1.2-.5 2"/></svg></div>
+            <h3>Skincare Consultation</h3>
+            <p>A personalised skin assessment and treatment plan.</p>
+            <div class="price">from €25</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:30px;" class="service-note reveal">
+          <span class="demo-note"><span class="i" title="This is a demo site; prices shown are placeholders. Call 089 437 6605 for current pricing.">i</span> Indicative placeholder prices — call 089 437 6605 for the latest treatment prices.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GALLERY ───────────────────────────────────────────────────── -->
+    <section id="gallery" class="section section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker centered">Our Work</span>
+          <h2>The <span class="accent">gallery</span></h2>
+          <p>A selection of recent facials, brows and beauty work.</p>
+          <div class="rule"></div>
+        </div>
+        <div class="gallery-velocity reveal" data-gallery-velocity aria-label="Recent nail sets">
+          {galleryRows.map((row) => (
+            <div class="velocity-row" data-direction={row.direction}>
+              <div class="velocity-track">
+                {Array.from({ length: galleryRepeats }, (_, repeatIndex) => (
+                  <div class="velocity-set" aria-hidden={repeatIndex > 0 ? 'true' : undefined}>
+                    {row.images.map((image) => (
+                      <figure class="g-item">
+                        <img src={image.src} alt={repeatIndex === 0 ? image.alt : ''} loading="eager" decoding="async" />
+                        <figcaption class="cap">{image.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="gallery-note reveal">
+          <span class="demo-note"><span class="i" title="Swap in your own Instagram feed or a curated set of photos here.">i</span> Drop your own photos here — this is your gallery.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── REVIEWS ───────────────────────────────────────────────────── -->
+    <section id="reviews" class="section alt section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker centered">Kind Words</span>
+          <h2>Loved by our <span class="accent">regulars</span></h2>
+          <div class="rule"></div>
+        </div>
+        <div class="reviews reveal">
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <blockquote>"A little pocket of Paris in Carlow. My facial was so relaxing and my skin looked incredible afterwards."</blockquote>
+            <cite>— Aoife M.</cite>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Beautiful, calming salon and the most precise threading I've had. I always leave feeling pampered."</blockquote>
+            <cite>— Claire D.</cite>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Gorgeous makeup for my event — flawless and long-lasting. So professional from start to finish."</blockquote>
+            <cite>— Sinéad B.</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BOOKING ───────────────────────────────────────────────────── -->
+    <section id="book" class="section section-pad">
+      <div class="container">
+        <div class="book-wrap">
+          <div class="book-copy reveal">
+            <span class="kicker">Reservations</span>
+            <h2>Book your <span class="accent">appointment</span></h2>
+            <p>Choose a time that suits you, pick your treatment and your specialist, and you're set. It takes less than a minute.</p>
+            <div class="book-feats">
+              <div class="book-feat">
+                <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+                <span class="ft"><b>Live calendar.</b> See real availability and pick an open slot instantly.</span>
+              </div>
+              <div class="book-feat">
+                <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+                <span class="ft"><b>Choose your specialist.</b> Request a favourite technician or any available.</span>
+              </div>
+              <div class="book-feat">
+                <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+                <span class="ft"><b>Instant confirmation.</b> Optional deposits &amp; reminders can be enabled.</span>
+              </div>
+            </div>
+            <button class="btn btn-gold" data-book>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+              Book Your Appointment
+            </button>
+            <div style="margin-top:18px;">
+              <span class="demo-note"><span class="i" title="In the live site this connects to your real calendar (Fresha, Square, Google Calendar) and optional Stripe/Apple Pay deposits.">i</span> Demo booking — no payment is taken and no real appointment is made.</span>
+            </div>
+          </div>
+
+          <div class="book-visual reveal" id="bookVisual" role="button" tabindex="0" aria-label="Open booking calendar">
+            <div class="bv-head">
+              <span class="m" id="bvMonth">Month</span>
+              <span class="nav-mini">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+            <div class="mini-cal" id="miniCal"></div>
+            <div style="text-align:center;margin-top:16px;font-size:0.74rem;color:var(--champagne-d);letter-spacing:0.04em;">Tap to choose your date →</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── LOCATION ──────────────────────────────────────────────────── -->
+    <section id="location" class="section alt section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker centered">Find Us</span>
+          <h2>Visit the <span class="accent">salon</span></h2>
+          <div class="rule"></div>
+        </div>
+        <div class="loc-grid">
+          <div class="loc-map reveal">
+            <iframe
+              class="loc-map-frame"
+              title="Map showing Coco Paris Beauty Salon, Staplestown Road, Carlow"
+              src="https://maps.google.com/maps?q=33%2C%2031%20Staplestown%20Rd%2C%20Carlow%2C%20R93%20P382%2C%20Ireland&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <a class="loc-map-link" href="https://www.google.com/maps/search/?api=1&query=33%2C%2031%20Staplestown%20Rd%2C%20Carlow%2C%20R93%20P382%2C%20Ireland" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Staplestown Road, Carlow · Open in Google Maps →</span>
+            </a>
+          </div>
+          <div class="loc-info reveal">
+            <h3>Opening Hours</h3>
+            <table class="hours">
+              <tr><td>Monday</td><td>10:00 – 15:00</td></tr>
+              <tr><td>Tuesday</td><td>10:00 – 19:00</td></tr>
+              <tr><td>Wednesday</td><td>10:00 – 19:00</td></tr>
+              <tr><td>Thursday</td><td>10:00 – 19:00</td></tr>
+              <tr><td>Friday</td><td>10:00 – 19:00</td></tr>
+              <tr><td>Saturday</td><td>10:00 – 14:00</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+            </table>
+            <div class="loc-contact">
+              <p class="loc-address" style="display:flex;gap:8px;align-items:flex-start;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex:none;margin-top:2px;"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <span>Staplestown Road, Carlow</span></p>
+              <a href="tel:+353894376605"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg> 089 437 6605</a>
+              <a href="https://maps.google.com/?daddr=33%2C%2031%20Staplestown%20Rd%2C%20Carlow%2C%20R93%20P382%2C%20Ireland" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Get directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FINAL CTA ════════════════════════════════════════════════════ -->
+  <section class="final">
+    <div class="container">
+      <span class="kicker centered">Ready when you are</span>
+      <h2>Your next visit is <em style="font-style:italic;color:var(--champagne)">waiting</em>.</h2>
+      <p>Book online in under a minute — or drop by and say hello. We'd love to pamper you.</p>
+      <div class="cta-row">
+        <button class="btn btn-gold" data-book>Book Your Appointment</button>
+        <a class="btn btn-ghost" href="tel:+353894376605">Call the Salon</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═══════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="fdiv"></div>
+      <div class="fbrand">Coco Paris Beauty Salon</div>
+      <div class="fsoc">
+        <a href="tel:+353894376605" aria-label="Call to book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></a>
+        
+      </div>
+      <address class="faddr">Coco Paris Beauty Salon · Staplestown Road, Carlow, Ireland · <a href="tel:+353894376605">089 437 6605</a></address>
+      <small>© <span id="yr"></span> Coco Paris Beauty Salon · Carlow, Ireland · A demo template — photos &amp; some details are placeholders.</small>
+    </div>
+  </footer>
+
+  <!-- ══ DEMO BANNER ══════════════════════════════════════════════════ -->
+  <div class="demo-banner" id="demoBanner">
+    <span><b>Interactive demo.</b> Try “Book Your Appointment” — it all works.</span>
+    <button class="x" id="demoClose" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- ══ BOOKING MODAL ════════════════════════════════════════════════ -->
+  <div class="bk-overlay" id="bkOverlay" role="dialog" aria-modal="true" aria-label="Book an appointment" data-lenis-prevent>
+    <div class="bk-modal" id="bkModal">
+      <div class="bk-head">
+        <div class="t">
+          <span class="mark">C</span>
+          <span class="ttl">Book Your Appointment<small>Coco Paris Beauty Salon</small></span>
+        </div>
+        <button class="bk-close" id="bkClose" aria-label="Close booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="bk-steps" id="bkSteps"></div>
+      <div class="bk-body" id="bkBody"></div>
+      <div class="bk-foot" id="bkFoot"></div>
+    </div>
+  </div>
+  <script src="../scripts/site.js"></script>
+</body>
+</html>
